@@ -1,0 +1,135 @@
+:root {
+    --bg: #0b0e14;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --neon-blue: #00d2ff;
+    --neon-purple: #9d50bb;
+    --neon-orange: #ff4e50;
+    --neon-green: #00f260;
+    --text: #ffffff;
+    --text-dim: #94a3b8;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+header h1 { margin: 0; font-size: 28px; }
+#date-label { color: var(--neon-blue); font-size: 12px; text-transform: uppercase; font-weight: 800; }
+
+/* Stat Card & Circle */
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.ring-box { position: relative; width: 80px; height: 80px; }
+
+.circular-chart { transform: rotate(-90deg); width: 100%; height: 100%; }
+
+.circle-bg { fill: none; stroke: #1e293b; stroke-width: 3.5; }
+
+.circle {
+    fill: none;
+    stroke: var(--neon-green);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.5s ease;
+}
+
+.percentage {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 800;
+    color: var(--neon-green);
+}
+
+/* Habit Cards */
+.habit-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.habit-card label {
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    cursor: pointer;
+}
+
+/* Hidden real checkbox */
+.habit-cb { display: none; }
+
+/* Custom Checkbox UI */
+.checkbox-ui {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    margin-right: 15px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.habit-cb:checked + .checkbox-ui {
+    background: var(--neon-green);
+    border-color: var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green);
+}
+
+.habit-cb:checked + .checkbox-ui::after {
+    content: "L";
+    position: absolute;
+    transform: rotate(45deg) scaleX(-1);
+    left: 8px; top: 2px;
+    color: black; font-weight: 900;
+}
+
+.habit-name { display: block; font-weight: 600; font-size: 16px; }
+.habit-streak { font-size: 12px; color: var(--text-dim); }
+
+/* Card Colors on Checked */
+.habit-card[data-color="blue"]:has(.habit-cb:checked) { border-color: var(--neon-blue); background: rgba(0, 210, 255, 0.1); }
+.habit-card[data-color="purple"]:has(.habit-cb:checked) { border-color: var(--neon-purple); background: rgba(157, 80, 187, 0.1); }
+.habit-card[data-color="orange"]:has(.habit-cb:checked) { border-color: var(--neon-orange); background: rgba(255, 78, 80, 0.1); }
+
+.btn-reset {
+    width: 100%;
+    background: none;
+    border: 1px dashed var(--text-dim);
+    color: var(--text-dim);
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.btn-reset:hover { border-color: var(--neon-orange); color: var(--neon-orange); }

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Habit Coach</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="header-main">
+                <span id="date-label">Today</span>
+                <h1>Habit Coach</h1>
+            </div>
+            <div class="user-badge">⚡</div>
+        </header>
+
+        <div class="stat-card">
+            <div class="stat-content">
+                <h2 id="main-status">Fuel Your Energy</h2>
+                <p id="sub-status">0 of 3 habits finished</p>
+            </div>
+            <div class="ring-box">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="progress-circle" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="percentage" id="perc-label">0%</div>
+            </div>
+        </div>
+
+        <div class="habit-list">
+            <div class="habit-card" data-color="blue">
+                <label>
+                    <input type="checkbox" class="habit-cb">
+                    <div class="checkbox-ui"></div>
+                    <div class="habit-info">
+                        <span class="habit-name">Morning Meditation</span>
+                        <span class="habit-streak">12 Days</span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="habit-card" data-color="purple">
+                <label>
+                    <input type="checkbox" class="habit-cb">
+                    <div class="checkbox-ui"></div>
+                    <div class="habit-info">
+                        <span class="habit-name">Power Gym Session</span>
+                        <span class="habit-streak">4 Days</span>
+                    </div>
+                </label>
+            </div>
+
+            <div class="habit-card" data-color="orange">
+                <label>
+                    <input type="checkbox" class="habit-cb">
+                    <div class="checkbox-ui"></div>
+                    <div class="habit-info">
+                        <span class="habit-name">Read 15 Pages</span>
+                        <span class="habit-streak">22 Days</span>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <button class="btn-reset" id="reset-btn">Reset for a New Day</button>
+    </div>
+
+    <script src="web.js"></script>
+</body>
+</html>
